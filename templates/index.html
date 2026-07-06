@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFit Agent - AI Job Alignment & CV Tailoring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <h1>CareerFit Agent</h1>
+            </div>
+            <p class="subtitle">Evaluate job alignment & get CV tailoring advice using a simulated multi-agent AI workflow</p>
+        </header>
+
+        <!-- Presets Selection -->
+        <section class="presets-section">
+            <span class="preset-label">Load Quick Presets:</span>
+            <div class="preset-buttons">
+                <button type="button" class="btn btn-preset" id="preset-ml">⚖️ AI Risk & Governance</button>
+                <button type="button" class="btn btn-preset" id="preset-pm">📊 Fund Oversight</button>
+                <button type="button" class="btn btn-preset" id="preset-fe">🔄 Operations Transformation</button>
+            </div>
+        </section>
+
+        <!-- Input Work Area -->
+        <main class="work-area">
+            <div class="input-grid">
+                <!-- CV or Career Profile Input -->
+                <div class="input-card glass-panel">
+                    <div class="card-header">
+                        <span class="card-icon">👤</span>
+                        <h2>CV or Career Profile</h2>
+                    </div>
+                    <p class="card-desc">Paste your current resume, CV text, key skills, and professional background.</p>
+                    <textarea 
+                        id="career-profile" 
+                        placeholder="Example: Financial services manager with 8 years of experience in fund operations, auditing controls, and compliance oversight..."
+                    ></textarea>
+                </div>
+
+                <!-- Job Description Input -->
+                <div class="input-card glass-panel">
+                    <div class="card-header">
+                        <span class="card-icon">📋</span>
+                        <h2>Job Description</h2>
+                    </div>
+                    <p class="card-desc">Paste the job description details. <em>Note: URL-based job fetching is a future enhancement because many sites use login constraints and anti-scraping protections.</em></p>
+                    <textarea 
+                        id="job-description" 
+                        placeholder="Example: Looking for a risk manager to oversee compliance, coordinate internal and external audits, and review automated models..."
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="action-bar">
+                <button id="analyze-btn" class="btn btn-primary">
+                    <span class="btn-text">Analyze Job Fit</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Agent Simulation Loading Overlay -->
+        <section id="agent-simulation" class="agent-simulation-overlay glass-panel hidden">
+            <div class="simulation-header">
+                <h3>Multi-Agent Collaboration Engine</h3>
+                <p>Simulating collaborative feedback loops between specialized agents...</p>
+            </div>
+            
+            <div class="agent-pipeline">
+                <div class="agent-step" id="agent-profile">
+                    <div class="agent-avatar">🔍</div>
+                    <div class="agent-info">
+                        <h4>Profile Agent</h4>
+                        <p class="agent-status">Waiting...</p>
+                    </div>
+                </div>
+                <div class="agent-step" id="agent-analyst">
+                    <div class="agent-avatar">📋</div>
+                    <div class="agent-info">
+                        <h4>Job Analyst Agent</h4>
+                        <p class="agent-status">Waiting...</p>
+                    </div>
+                </div>
+                <div class="agent-step" id="agent-fit">
+                    <div class="agent-avatar">⚖️</div>
+                    <div class="agent-info">
+                        <h4>Fit Scoring Agent</h4>
+                        <p class="agent-status">Waiting...</p>
+                    </div>
+                </div>
+                <div class="agent-step" id="agent-cv">
+                    <div class="agent-avatar">✍️</div>
+                    <div class="agent-info">
+                        <h4>CV Coach Agent</h4>
+                        <p class="agent-status">Waiting...</p>
+                    </div>
+                </div>
+                <div class="agent-step" id="agent-clarification">
+                    <div class="agent-avatar">❓</div>
+                    <div class="agent-info">
+                        <h4>Clarification Agent</h4>
+                        <p class="agent-status">Waiting...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulation-progress-bar">
+                <div class="progress-fill" id="simulation-progress"></div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="results-dashboard" class="results-dashboard hidden">
+            <div class="dashboard-header glass-panel">
+                <div class="score-card">
+                    <div class="gauge-container">
+                        <svg class="score-gauge" viewBox="0 0 120 120">
+                            <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                            <circle class="gauge-fill" id="score-circle" cx="60" cy="60" r="50"></circle>
+                        </svg>
+                        <div class="gauge-text">
+                            <span class="score-value" id="score-value">0</span>
+                            <span class="score-label">Match Score</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-details">
+                    <div class="role-badge" id="detected-role">Software Engineer</div>
+                    <div class="positioning-text" id="detected-positioning">A seasoned financial controls professional stepping into AI risk governance, leveraging strong audit and compliance foundations to oversee automated systems.</div>
+                    <h2>Fit Analysis & Strategy</h2>
+                    <p>Calculated by comparing skill frequency, depth of experience, and role complexity.</p>
+                </div>
+            </div>
+
+            <!-- Recommended Next Step Callout -->
+            <div class="next-step-banner glass-panel" id="next-step-box">
+                <div class="banner-title">
+                    <span class="banner-icon">🎯</span>
+                    <h3>Recommended Next Step</h3>
+                </div>
+                <p id="next-step-text">Focus on highlighting cloud systems designs in your resume summaries.</p>
+            </div>
+
+            <!-- Main Results Details -->
+            <div class="results-grid">
+                <!-- Strengths -->
+                <div class="result-card glass-panel strengths-card">
+                    <div class="result-card-title">
+                        <span class="tag-icon tag-green">✓</span>
+                        <h3>Matching Strengths</h3>
+                    </div>
+                    <ul class="result-list" id="strengths-list">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <!-- Gaps -->
+                <div class="result-card glass-panel gaps-card">
+                    <div class="result-card-title">
+                        <span class="tag-icon tag-orange">⚠️</span>
+                        <h3>Identified Gaps & Risks</h3>
+                    </div>
+                    <ul class="result-list" id="gaps-list">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <!-- CV Tailoring Suggestions -->
+                <div class="result-card glass-panel tailoring-card">
+                    <div class="result-card-title">
+                        <span class="tag-icon tag-purple">💡</span>
+                        <h3>CV Tailoring Suggestions</h3>
+                    </div>
+                    <ul class="result-list" id="tailoring-list">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <!-- Clarifying Questions -->
+                <div class="result-card glass-panel questions-card">
+                    <div class="result-card-title">
+                        <span class="tag-icon tag-blue">❓</span>
+                        <h3>Clarifying Questions</h3>
+                    </div>
+                    <ul class="result-list" id="questions-list">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="reset-container">
+                <button type="button" class="btn btn-secondary" id="scroll-to-top-btn">Modify Inputs & Re-analyze</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>CareerFit Agent &bull; A human-in-the-loop agentic AI simulator.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
